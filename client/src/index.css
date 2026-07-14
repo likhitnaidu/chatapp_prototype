@@ -1,0 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  @apply bg-base text-ink font-sans antialiased;
+  font-feature-settings: "tnum";
+}
+
+/* Thin, unobtrusive scrollbars that match the dark surface instead of
+   the OS default light scrollbar flashing in a dark UI. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2c33;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #34363e;
+}
+
+/* Respect reduced-motion preference site-wide. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Visible keyboard focus ring everywhere, using the accent color,
+   instead of suppressing the default outline. */
+:focus-visible {
+  outline: 2px solid #6e6bff;
+  outline-offset: 2px;
+}
